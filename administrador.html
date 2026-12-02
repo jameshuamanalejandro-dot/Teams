@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- GitHub Pages ready: all local paths are repository-relative. -->
+    <!-- Security hardening for static demo. Real authentication/authorization must be server-side. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b4521">
+  <meta name="color-scheme" content="light">
+  <title>UNHEVAL · Dashboard Administradora</title>
+
+  <link rel="icon" type="image/webp" href="assets/img/escudo-unheval.webp">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body class="bg-[#F4F7F4] min-h-screen flex">
+
+    <script>
+  // Compatibilidad con la versión anterior
+  if (sessionStorage.getItem('auth') !== 'true' || sessionStorage.getItem('rol') !== 'administradora') {
+    window.location.replace('index.html');
+  }
+</script>
+
+  <!-- ============================== SIDEBAR ============================== -->
+  <aside id="sidebar" class="sidebar text-white flex flex-col min-h-screen z-40 shadow-2xl">
+
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center overflow-hidden border border-white/20">
+          <img src="assets/img/escudo-unheval.webp" alt="Escudo UNHEVAL" class="w-9 h-9 object-contain">
+        </div>
+        <div>
+          <h1 class="font-bold text-xl tracking-wide">UNHEVAL</h1>
+          <p class="text-[#D4A017] text-xs font-medium">Portal de Administración</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 py-5 overflow-y-auto">
+      <a href="#" data-section="inicio" class="menu-item active flex items-center gap-3 px-6 py-3.5 transition-all">
+        <i class="fa-solid fa-house w-5 text-center text-[#D4A017]"></i>
+        <span class="font-medium">Inicio</span>
+      </a>
+
+      <a href="#" data-section="perfil" class="menu-item flex items-center justify-between px-6 py-3.5 transition-all text-white/80">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-user w-5 text-center"></i>
+          <span>Mi Perfil</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+      </a>
+
+      <div class="mt-1">
+        <button id="btnAcademico" class="w-full flex items-center justify-between px-6 py-3.5 hover:bg-white/8 transition-all text-white/80">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
+            <span>Académico</span>
+          </div>
+          <i id="iconAcademico" class="fa-solid fa-chevron-down text-xs opacity-60 transition-transform duration-300"></i>
+        </button>
+
+        <div id="submenuAcademico" class="submenu open">
+          <a href="#" data-section="monitoreo" class="menu-item block pl-14 pr-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors">
+            <i class="fa-solid fa-chalkboard-user text-[#D4A017] mr-1"></i> Docentes
+          </a>
+          <a href="#" data-section="anuncios" class="menu-item block pl-14 pr-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors">
+            <i class="fa-solid fa-bullhorn text-[#D4A017] mr-1"></i> Anuncios y Notificaciones
+          </a>
+          <a href="https://teams.microsoft.com/go" target="_blank" rel="noopener noreferrer" class="menu-item block pl-14 pr-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors">
+            <i class="fa-brands fa-microsoft text-[#D4A017] mr-1.5"></i> Plataforma Teams
+          </a>
+          <a href="#" data-section="perfil" class="menu-item block pl-14 pr-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors">
+            <i class="fa-solid fa-user text-[#D4A017] mr-1"></i> Mi Perfil
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-5 border-t border-white/10 bg-black/20">
+      <div class="flex items-center gap-3 mb-4">
+        <div id="avatarInicial" class="w-11 h-11 rounded-full bg-[#D4A017] flex items-center justify-center text-[#1B5E20] font-bold text-base shadow-lg">A</div>
+        <div class="overflow-hidden">
+          <p id="nombreDocente" class="font-semibold text-sm truncate">Administradora</p>
+          <p id="emailDocente" class="text-[11px] text-white/50 truncate">admin@unheval.edu.pe</p>
+        </div>
+      </div>
+      <button id="btnLogout" class="w-full text-left text-sm text-red-300/90 hover:text-red-200 flex items-center gap-2 py-2.5 px-3 rounded-xl hover:bg-red-500/10 transition-all">
+        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================== CONTENIDO ============================== -->
+  <div class="flex-1 flex flex-col min-h-screen min-w-0">
+
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+      <div class="flex items-center gap-3">
+        <button id="btnMenuMobile" class="lg:hidden w-10 h-10 rounded-xl bg-[#E8F5E9] flex items-center justify-center text-[#1B5E20]">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2 id="pageTitle" class="text-lg font-bold text-[#1B5E20]">Inicio</h2>
+      </div>
+      <div class="text-sm text-slate-500 flex items-center gap-1.5">
+        <i class="fa-solid fa-calendar-day text-[#D4A017]"></i>
+        <span id="fechaActual"></span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-5 sm:p-6 lg:p-8">
+
+      <!-- ========== INICIO ========== -->
+      <section id="section-inicio" class="content-section active">
+
+        <div class="relative overflow-hidden bg-gradient-to-r from-[#1B5E20] via-[#2E7D32] to-[#1E88C7] rounded-3xl p-7 sm:p-8 text-white mb-7 shadow-xl">
+          <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="relative z-10">
+            <h1 class="text-2xl sm:text-3xl font-extrabold mb-2">
+              ¡Hola, <span id="saludoNombre" class="text-[#FFD54F]">Administradora</span>!
+            </h1>
+            <p class="text-white/85 text-sm sm:text-base max-w-xl">
+              Monitorea a todos los docentes asignados a sus reuniones de los sábados sin entrar a cada reunión de Teams.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjetas rápidas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+
+          <button data-section="monitoreo" class="quick-card bg-white rounded-2xl p-6 shadow-sm text-left border-2 border-[#D4A017]/30 relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-[#D4A017] text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl">NUEVO</div>
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF8E1] text-[#D4A017] flex items-center justify-center mb-4 text-xl">
+              <i class="fa-solid fa-satellite-dish"></i>
+            </div>
+            <h3 class="font-bold text-[#1B5E20] text-base">Monitorear Clases Teams</h3>
+            <p class="text-xs text-slate-500 mt-1.5">Ver docentes, horarios y porcentaje de permanencia</p>
+          </button>
+
+          <button data-section="anuncios" class="quick-card bg-white rounded-2xl p-6 shadow-sm text-left">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF3E0] text-[#E65100] flex items-center justify-center mb-4 text-lg">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3 class="font-bold text-[#1B5E20] text-base">Anuncios y Notificaciones</h3>
+            <p class="text-xs text-slate-500 mt-1.5">Enviar avisos a alumnos y docentes</p>
+          </button>
+
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+          <h3 class="font-bold text-[#1B5E20] mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-bullhorn text-[#D4A017]"></i> Anuncios recientes
+          </h3>
+          <p class="text-slate-500 text-sm">No hay anuncios por el momento.</p>
+        </div>
+      </section>
+
+      <!-- ========== MONITOREO DE DOCENTES ========== -->
+      <section id="section-monitoreo" class="content-section">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 mb-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-[#1B5E20] flex items-center gap-2">
+                <i class="fa-solid fa-chalkboard-user text-[#D4A017]"></i>
+                Monitoreo de Docentes
+              </h3>
+              <p class="text-slate-500 text-sm mt-1">
+                Aquí se muestran únicamente los docentes y sus reuniones asignadas. La administradora no necesita ingresar a las reuniones de Teams.
+              </p>
+            </div>
+            <button id="btnActualizarMonitoreo" class="bg-[#1B5E20] hover:bg-[#2E7D32] text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-rotate"></i> Actualizar ahora
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-[#D4A017]/30 bg-[#FFFDF3] p-4 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-[#1B5E20] flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-days text-[#D4A017]"></i>
+                  Jornada de trabajo: Sábados
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                  Cada barra utiliza el horario individual asignado al docente. El porcentaje se calcula entre su hora de inicio y su hora de término.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <label for="fechaMonitoreo" class="font-medium text-slate-600">Fecha:</label>
+                <input type="date" id="fechaMonitoreo" class="border border-slate-200 rounded-xl px-3 py-2 bg-white">
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Azul · en horario</span>
+              <span class="px-3 py-1.5 rounded-full bg-green-100 text-green-800 font-semibold">Verde · completó</span>
+              <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Ámbar · no completó</span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-semibold">Gris · fuera de horario</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-[#F0FDF4] rounded-2xl p-4 text-center">
+              <p class="text-2xl font-bold text-[#166534]" id="countDocentesEnClase">0</p>
+              <p class="text-xs text-slate-600 mt-1">En horario</p>
+            </div>
+            <div class="bg-[#FEF3C7] rounded-2xl p-4 text-center">
+              <p class="text-2xl font-bold text-[#92400e]" id="countDocentesParcial">0</p>
+              <p class="text-xs text-slate-600 mt-1">No completaron</p>
+            </div>
+            <div class="bg-[#DCFCE7] rounded-2xl p-4 text-center">
+              <p class="text-2xl font-bold text-[#166534]" id="countDocentesCompletos">0</p>
+              <p class="text-xs text-slate-600 mt-1">Completaron</p>
+            </div>
+            <div class="bg-[#E0E7FF] rounded-2xl p-4 text-center">
+              <p class="text-2xl font-bold text-[#3730a3]" id="countDocentesTotal">0</p>
+              <p class="text-xs text-slate-600 mt-1">Docentes asignados</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h4 class="font-bold text-[#1B5E20] flex items-center gap-2">
+                <i class="fa-solid fa-users-gear text-[#D4A017]"></i>
+                Docentes y reuniones asignadas
+              </h4>
+              <p class="text-xs text-slate-500 mt-1">
+                La barra se llena únicamente durante el horario de cada docente. Si se registra una salida anticipada, queda congelada y se marca como horario incompleto.
+              </p>
+            </div>
+            <button id="btnFinalizarClasePdf" class="bg-[#7B1FA2] hover:bg-[#6A1B9A] text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-md">
+              <i class="fa-solid fa-file-pdf"></i> Generar PDF de docentes
+            </button>
+          </div>
+
+          <div id="listaDocentesMonitoreo" class="space-y-4"></div>
+
+          <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-500">
+            <i class="fa-solid fa-circle-info text-[#1E88C7] mr-1"></i>
+            <strong>Monitoreo:</strong> esta interfaz está preparada para recibir el inicio y fin de la reunión de cada docente. En una implementación real, esos eventos deben llegar desde el backend integrado con Microsoft Teams/Graph; el navegador por sí solo no puede saber quién está dentro de una reunión de Teams.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <button id="btnGuardarMonitoreo" class="bg-[#1B5E20] hover:bg-[#2E7D32] text-white px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-md">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar seguimiento
+            </button>
+            <span id="msgGuardadoMonitoreo" class="hidden text-sm text-[#1E88C7] font-medium">
+              <i class="fa-solid fa-circle-check"></i> Seguimiento guardado correctamente
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MI PERFIL ========== -->
+      <section id="section-perfil" class="content-section">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 max-w-2xl">
+          <h3 class="text-xl font-bold text-[#1B5E20] mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-user text-[#D4A017]"></i> Mi Perfil
+          </h3>
+          <div class="space-y-4">
+            <div><p class="text-xs text-slate-500">Nombre</p><p id="perfilAdminNombre" class="font-semibold text-[#1B5E20] text-lg">Administradora</p></div>
+            <div><p class="text-xs text-slate-500">Correo institucional</p><p id="perfilAdminEmail" class="font-semibold text-[#1B5E20] text-lg">admin@unheval.edu.pe</p></div>
+            <div><p class="text-xs text-slate-500">Rol</p><p class="font-semibold text-[#1B5E20] text-lg">Administradora</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ANUNCIOS Y NOTIFICACIONES ========== -->
+      <section id="section-anuncios" class="content-section">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 mb-6">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-[#1B5E20] flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-[#D4A017]"></i>
+              Anuncios y Notificaciones
+            </h3>
+            <p class="text-slate-500 text-sm mt-1">
+              Envía notificaciones a alumnos y docentes desde un solo lugar.
+            </p>
+          </div>
+
+          <!-- Formulario -->
+          <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 mb-8">
+            <h4 class="font-semibold text-[#1B5E20] mb-4">Crear nuevo anuncio</h4>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1.5">Título del anuncio</label>
+                <input type="text" id="anuncioTitulo" placeholder="Ej: Recordatorio de pagos - Agosto 2026"
+                       class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1.5">Mensaje</label>
+                <textarea id="anuncioMensaje" rows="4" placeholder="Escribe el contenido del anuncio aquí..."
+                          class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30 resize-none"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1.5">Enviar a</label>
+                <select id="anuncioDestinatarios" class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white">
+                  <option value="todos">Todos (Alumnos + Docentes)</option>
+                  <option value="alumnos">Solo Alumnos</option>
+                  <option value="docentes">Solo Docentes</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1.5">Imagen (opcional)</label>
+                <div class="flex items-center gap-4">
+                  <label class="cursor-pointer bg-white border border-slate-200 hover:border-[#2E7D32] text-slate-600 px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Seleccionar imagen</span>
+                    <input type="file" id="anuncioImagen" accept="image/*" class="hidden">
+                  </label>
+                  <span id="nombreImagen" class="text-sm text-slate-500">Ninguna imagen seleccionada</span>
+                </div>
+                <div id="previewImagen" class="mt-3 hidden">
+                  <img id="imgPreview" src="" alt="Vista previa" class="max-h-48 rounded-xl border border-slate-200 shadow-sm">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button id="btnEnviarAnuncio" class="bg-[#1B5E20] hover:bg-[#2E7D32] text-white px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-md transition-colors">
+                  <i class="fa-solid fa-paper-plane"></i> Enviar anuncio
+                </button>
+                <button id="btnLimpiarAnuncio" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-3 rounded-xl text-sm font-medium transition-colors">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de anuncios -->
+          <div>
+            <h4 class="font-semibold text-[#1B5E20] mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-[#D4A017]"></i>
+              Anuncios enviados recientemente
+            </h4>
+            <div id="listaAnuncios" class="space-y-4">
+              <div class="text-center py-10 text-slate-400 text-sm">
+                <i class="fa-regular fa-bell text-3xl mb-3 block"></i>
+                Aún no has enviado ningún anuncio
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== OTRAS SECCIONES (Perfil, Clases, Asistencia, Libros) ========== -->
+      <!-- Puedes pegar aquí las secciones que ya tenías de Perfil, Clases, etc. -->
+
+    </main>
+  </div>
+
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden backdrop-blur-sm"></div>
+
+  <!-- SCRIPT CORRECTO -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="assets/js/dashboard-administrador.js"></script>
+</body>
+</html>

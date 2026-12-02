@@ -1,0 +1,25 @@
+{
+  "version": "UNHEVAL HTML limpio",
+  "source": "animaciones-de-botones-avanzadas.zip",
+  "kept": [
+    "alumno",
+    "docente",
+    "administradora",
+    "asistencia",
+    "cursos",
+    "notas",
+    "Teams",
+    "libros",
+    "anuncios",
+    "PDF"
+  ],
+  "removed": [
+    "Next.js/React",
+    "plantillas UI",
+    "placeholders",
+    "ZIP anidado",
+    "duplicados HTML",
+    "recuperacion Gmail de demostracion"
+  ],
+  "animations": "Conservadas desde assets/css/style.css; solo se actualizo el nombre del fondo de login."
+}

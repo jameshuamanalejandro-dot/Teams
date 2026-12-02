@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(\.htaccess|\.env|config\.php)$">
+  Require all denied
+</FilesMatch>

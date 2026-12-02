@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- GitHub Pages ready: all local paths are repository-relative. -->
+    <!-- Security hardening for static demo. Real authentication/authorization must be server-side. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b4521">
+  <meta name="color-scheme" content="light">
+  <title>UNHEVAL · Acceso Administrador y Docentes</title>
+
+  <link rel="icon" type="image/webp" href="assets/img/escudo-unheval.webp">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="min-h-screen overflow-hidden">
+
+  <div class="relative min-h-screen flex items-center justify-center login-bg">
+    <div class="absolute inset-0 login-overlay"></div>
+
+    <div class="relative z-10 w-full max-w-5xl mx-4 lg:mx-auto flex flex-col lg:flex-row rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+
+      <!-- LADO IZQUIERDO -->
+      <div class="hidden lg:flex lg:w-1/2 flex-col justify-between p-10 xl:p-12 text-white relative login-left">
+
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#D4A017]/10 blur-3xl"></div>
+        <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-[#1E88C7]/10 blur-3xl"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 rounded-2xl logo-box flex items-center justify-center">
+              <img src="assets/img/escudo-unheval.webp" alt="Logo UNHEVAL">
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold tracking-wide">UNHEVAL</h1>
+              <p class="gold-text text-xs font-medium">Portal de Administración</p>
+            </div>
+          </div>
+
+          <h2 class="text-4xl font-extrabold leading-tight mb-4">
+            Bienvenida<br>
+            <span class="gold-text">Administradora</span>
+          </h2>
+
+          <p class="text-white/75 text-lg max-w-sm">
+            Monitorea las clases, gestiona la asistencia y envía anuncios a toda la comunidad universitaria.
+          </p>
+        </div>
+
+        <div class="mt-10 flex justify-center relative z-10">
+          <div class="w-48 h-48 rounded-full graduation-circle flex items-center justify-center overflow-hidden">
+            <img src="assets/img/escudo-unheval.webp" alt="Escudo UNHEVAL" class="w-32 h-32 object-contain">
+          </div>
+        </div>
+
+        <div class="text-xs text-white/50 mt-8 relative z-10">
+          Universidad Nacional Hermilio Valdizán
+        </div>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="w-full lg:w-1/2 login-form-container p-8 sm:p-10 xl:p-12 flex flex-col justify-center">
+
+        <div class="lg:hidden flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-xl logo-box flex items-center justify-center overflow-hidden">
+            <img src="assets/img/escudo-unheval.webp" alt="Logo UNHEVAL">
+          </div>
+          <div>
+            <h1 class="text-white font-bold text-lg">UNHEVAL</h1>
+            <p class="gold-text text-xs">Portal de Administración</p>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-2">Iniciar Sesión</h2>
+          <p class="text-sm text-white/70">Ingresa con tu correo institucional de administradora</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5">
+
+          <div>
+            <label class="block text-sm font-medium mb-1.5">Correo institucional</label>
+            <div class="relative">
+              <i class="fa-solid fa-user-shield absolute left-4 top-1/2 -translate-y-1/2 text-[#2E7D32]"></i>
+              <input type="text" id="username" required autocomplete="username" inputmode="email" placeholder="admin@unheval.edu.pe"
+                     class="w-full pl-11 pr-4 py-3.5 border border-white/30 rounded-2xl text-[#1B5E20] placeholder:text-slate-400 focus:outline-none transition-all">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1.5">Contraseña</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-[#2E7D32]"></i>
+              <input type="password" id="password" required placeholder="••••••••"
+                     class="w-full pl-11 pr-12 py-3.5 border border-white/30 rounded-2xl text-[#1B5E20] placeholder:text-slate-400 focus:outline-none transition-all">
+              <button type="button" id="togglePassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#D4A017] transition-colors">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 rounded border-slate-300">
+              <span class="text-sm text-white/80">Recordarme</span>
+            </label>
+            <span class="text-sm text-white/60">La recuperación se gestiona por soporte institucional.</span>
+          </div>
+
+          <button type="submit" class="w-full btn-login text-white font-bold py-3.5 rounded-2xl text-base transition-all shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Ingresar</span>
+          </button>
+        </form>
+
+        <div id="loginError" class="hidden mt-4 p-3 bg-red-500/20 border border-red-400/40 rounded-xl text-red-100 text-sm"></div>
+
+        <div class="mt-6 space-y-3 text-center text-sm">
+          <p>
+            <a href=docente-login.html class="login-link font-medium">
+              <i class="fa-solid fa-chalkboard-user mr-1"></i> ¿Eres docente? Ingresa aquí
+            </a>
+          </p>
+</div>
+
+        <p class="mt-6 text-center text-xs text-white/50">
+          Universidad Nacional Hermilio Valdizán<br>
+          <span class="gold-text">Portal de Administración</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/login-admin.js"></script>
+</body>
+</html>
